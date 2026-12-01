@@ -62,7 +62,7 @@ cd Dataset/Moon/catalogs/robbins2019 && unzip lunar_crater_database_robbins_2018
 copied unchanged in `Dataset/scripts/`: PDS label parsing, raster readers with no-data handling and
 georeferencing corrections, DEM and co-registration helpers (`data_inventory`, `data_quality`, `diag_dem_sources`,
 `diag_lamp_snr`, `diag_coregistration`) and the downloader. It also reads the inventory and diagnostics of that
-project, reduced to the rows of the six products used here: `Dataset/Moon/preprocessing/sources/`
+project, reduced to the rows of the six products used here (the modules are imported by the `qc_*.py` steps, not run as steps, and these four tables are fixed inputs): `Dataset/Moon/preprocessing/sources/`
 (`data_inventory.csv`, `data_valid_coverage.csv`, `data_quality_metrics.csv`) and
 `Dataset/Moon/preprocessing/diagnostics/B4/coregistration.csv`.
 
@@ -86,7 +86,7 @@ python Experiments/qcai2027/run_detection.py          # 3. stage 1, quantum-kern
 |---|---|---|---|---|
 | 1. `run_preprocessing.py` | QA-QD | crater labels per 1.6 km sub-tile, geographic split, tiles; the cleaned rasters of R (WAC mosaic, DEM on the WAC grid, relief, slope, hillshade, normalisation); data figures and table of the paper | CPU | ~1-2 h |
 | 2. `run_representations.py` | QE-QG | DINOv2 token cache, trained fusions F-X and F-CM with their fused-map cache, probes of the six representations (Table I) | GPU | ~1-2 h |
-| 3. `run_detection.py` | QH-QK, QI7 | stage-1 candidates; quantum kernels (checks, exact, shot noise), stage-2 grids and learning curve, kernel diagnostics, other representations; classical baselines, statistics, costs; hardware-noise study; crater-parameter regression; Fig. J1 | GPU + 16 CPU cores | ~12 h (noise study ~4 h, baselines ~2 h) |
+| 3. `run_detection.py` | QH-QK, QI7 | stage-1 candidates; quantum kernels (checks, exact, shot noise), stage-2 grids and learning curve, kernel diagnostics, other representations; classical baselines, statistics, costs; hardware-noise study; crater-parameter regression; Fig. J1 and the kernel-concentration figure | GPU + 16 CPU cores | ~12 h (noise study ~4 h, baselines ~2 h) |
 
 Each block runs its steps one after the other, each as a separate Python process. It stops at the first failed
 step and prints how to resume from that step. Options, the same for the three blocks:
@@ -117,7 +117,7 @@ test the code before a long run).
 | `Experiments/qcai2027/` | the three block runners (`run_preprocessing.py`, `run_representations.py`, `run_detection.py`; the ordered steps of each block are in `qc_pipeline.py`), the code of the steps (`qc_*.py`) and the configuration (`qc_config.yaml`) |
 | `Experiments/qcai2027/results/` | one JSON report per phase of the plan (one section per step, with the command, time and configuration MD5 that produced it), the CSV of the runs (`qi4_runs.csv`, `qi6_runs.csv`, `qj1_runs.csv`, `qj2_runs.csv`, `qi7_runs.csv` and their CV tables), `INDEX.md` (one line per result file and its producing command) |
 | `Experiments/qcai2027/results/figures/` | check figures (labels and split, input tiles, token alignment) |
-| `Experiments/qcai2027/results/paper/` | figures and tables of the paper (region map, size-frequency distribution, example tiles, dataset table, modality complementarity, quantum vs classical), plus hand-written text drafts (`qj5_related_work.tex`, `qj5_references.bib`) |
+| `Experiments/qcai2027/results/paper/` | figures and tables of the paper (region map, size-frequency distribution, example tiles, dataset table, modality complementarity, quantum vs classical, kernel concentration), plus hand-written text drafts (`qj5_related_work.tex`, `qj5_references.bib`) and `fig_d3_dense_tile` (single-column variant of Fig. D3 for the paper, made outside the pipeline; the reference figure is `fig_d3_example_tiles.png`) |
 | `Dataset/Moon/LROC/`, `Dataset/Moon/LOLA/`, `Dataset/Moon/catalogs/robbins2019/` | raw data (not versioned): only their `downloads.txt` (and the catalogue's `SOURCE.md`) are in the repository, see Data |
 | `Dataset/scripts/` | dataset tooling of the larger project (readers, DEM and co-registration helpers, downloader), see Data |
 | `Dataset/Moon/preprocessing/sources/`, `Dataset/Moon/preprocessing/diagnostics/B4/` | inventory and diagnostics tables of the six products used (input of block 1) |

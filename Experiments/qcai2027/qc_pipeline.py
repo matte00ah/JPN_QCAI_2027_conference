@@ -11,7 +11,7 @@ it happens).  The three blocks, each reading the outputs of the previous one:
                            six representations; GPU recommended
   detection        QH-QK   stage 1 (candidates), quantum-kernel stage 2 with its diagnostics, classical baselines
                            and statistics, costs, hardware-noise study, crater-parameter regression and the
-                           quantum-vs-classical figure; GPU recommended, plus long CPU steps
+                           quantum-vs-classical and concentration figures; GPU recommended, plus long CPU steps
 
 The steps are idempotent or resumable: the heavy ones keep their progress and the rasters are not rewritten
 (see each script), so a block stopped by a failure is restarted with ``--from <step>``.
@@ -115,6 +115,7 @@ BLOCKS: dict[str, list[Step]] = {
         S("QI4.3", "qc_experiments.py", ("curve",), True, "learning curve"),
         S("QI4.4", "qc_experiments.py", ("metrics",), note="test metrics and end-to-end comparison"),
         S("QI5.1", "qc_diagnostics.py", ("concentration",), True, "kernel concentration"),
+        S("QI5.1", "qc_figures.py", ("concentration", "--pdf"), note="Fig. 3a kernel concentration"),
         S("QI5.2", "qc_diagnostics.py", ("alignment",), True, "kernel-target alignment"),
         S("QI5.3", "qc_diagnostics.py", ("geometric",), True, "geometric difference"),
         S("QI5.4", "qc_diagnostics.py", ("spectrum",), True, "kernel spectra"),
