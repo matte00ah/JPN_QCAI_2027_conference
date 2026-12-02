@@ -528,8 +528,8 @@
    "step": "QK3",
    "script": "qc_noise.py",
    "command": "resources",
-   "time": "2026-11-25T16:17:53",
-   "config_md5": "2643f7c4034b658de1ef905ab72ea857"
+   "time": "2026-12-02T16:17:35",
+   "config_md5": "74a98bd443a63b2385e0c45563e651c0"
   },
   "devices": {
    "FakeSherbrooke": {
@@ -543,7 +543,7 @@
     "clops_h": 195000
    }
   },
-  "shots_per_circuit": 1024,
+  "shots_per_circuit": 4096,
   "test_candidates": 2000,
   "optimization_level": 3,
   "circuits": {
@@ -903,126 +903,126 @@
     "r_chosen": null,
     "training_circuits": 124750,
     "inference_circuits": 746800,
-    "total_shots": 892000000.0,
+    "total_shots": 3570000000.0,
     "FakeSherbrooke": {
-     "physical_s": 224000.0,
-     "clops_s": 29700.0
+     "physical_s": 897000.0,
+     "clops_s": 119000.0
     },
     "FakeFez": {
-     "physical_s": 225000.0,
-     "clops_s": 4580.0
+     "physical_s": 898000.0,
+     "clops_s": 18300.0
     }
    },
    "QK-A_d8_n500": {
     "r_chosen": null,
     "training_circuits": 124750,
     "inference_circuits": 808000,
-    "total_shots": 955000000.0,
+    "total_shots": 3820000000.0,
     "FakeSherbrooke": {
-     "physical_s": 240000.0,
-     "clops_s": 31800.0
+     "physical_s": 961000.0,
+     "clops_s": 128000.0
     },
     "FakeFez": {
-     "physical_s": 241000.0,
-     "clops_s": 4900.0
+     "physical_s": 961000.0,
+     "clops_s": 19600.0
     }
    },
    "QK-A_d12_n500": {
     "r_chosen": null,
     "training_circuits": 124750,
     "inference_circuits": 765600,
-    "total_shots": 912000000.0,
+    "total_shots": 3650000000.0,
     "FakeSherbrooke": {
-     "physical_s": 229000.0,
-     "clops_s": 30400.0
+     "physical_s": 916000.0,
+     "clops_s": 121000.0
     },
     "FakeFez": {
-     "physical_s": 229000.0,
-     "clops_s": 4680.0
+     "physical_s": 917000.0,
+     "clops_s": 18700.0
     }
    },
    "QK-A_d16_n100": {
     "r_chosen": null,
     "training_circuits": 4950,
     "inference_circuits": 160400,
-    "total_shots": 169000000.0,
+    "total_shots": 677000000.0,
     "FakeSherbrooke": {
-     "physical_s": 42500.0,
-     "clops_s": 5640.0
+     "physical_s": 170000.0,
+     "clops_s": 22600.0
     },
     "FakeFez": {
-     "physical_s": 42600.0,
-     "clops_s": 867.0
+     "physical_s": 170000.0,
+     "clops_s": 3470.0
     }
    },
    "QK-A_d16_n250": {
     "r_chosen": null,
     "training_circuits": 31125,
     "inference_circuits": 418400,
-    "total_shots": 460000000.0,
+    "total_shots": 1840000000.0,
     "FakeSherbrooke": {
-     "physical_s": 116000.0,
-     "clops_s": 15300.0
+     "physical_s": 463000.0,
+     "clops_s": 61400.0
     },
     "FakeFez": {
-     "physical_s": 116000.0,
-     "clops_s": 2360.0
+     "physical_s": 463000.0,
+     "clops_s": 9440.0
     }
    },
    "QK-A_d16_n500": {
     "r_chosen": null,
     "training_circuits": 124750,
     "inference_circuits": 776400,
-    "total_shots": 923000000.0,
+    "total_shots": 3690000000.0,
     "FakeSherbrooke": {
-     "physical_s": 232000.0,
-     "clops_s": 30700.0
+     "physical_s": 927000.0,
+     "clops_s": 123000.0
     },
     "FakeFez": {
-     "physical_s": 232000.0,
-     "clops_s": 4730.0
+     "physical_s": 928000.0,
+     "clops_s": 18900.0
     }
    },
    "QK-A_d16_n1000": {
     "r_chosen": null,
     "training_circuits": 499500,
     "inference_circuits": 1484400,
-    "total_shots": 2030000000.0,
+    "total_shots": 8130000000.0,
     "FakeSherbrooke": {
-     "physical_s": 510000.0,
-     "clops_s": 67700.0
+     "physical_s": 2040000.0,
+     "clops_s": 271000.0
     },
     "FakeFez": {
-     "physical_s": 511000.0,
-     "clops_s": 10400.0
+     "physical_s": 2040000.0,
+     "clops_s": 41600.0
     }
    },
    "QK-A_d16_n2000": {
     "r_chosen": null,
     "training_circuits": 1999000,
     "inference_circuits": 2657600,
-    "total_shots": 4770000000.0,
+    "total_shots": 19100000000.0,
     "FakeSherbrooke": {
-     "physical_s": 1200000.0,
-     "clops_s": 159000.0
+     "physical_s": 4790000.0,
+     "clops_s": 636000.0
     },
     "FakeFez": {
-     "physical_s": 1200000.0,
-     "clops_s": 24500.0
+     "physical_s": 4800000.0,
+     "clops_s": 97900.0
     }
    },
    "QK-A_d20_n500": {
     "r_chosen": null,
     "training_circuits": 124750,
     "inference_circuits": 751200,
-    "total_shots": 897000000.0,
+    "total_shots": 3590000000.0,
     "FakeSherbrooke": {
-     "physical_s": 225000.0,
-     "clops_s": 29900.0
+     "physical_s": 901000.0,
+     "clops_s": 120000.0
     },
     "FakeFez": {
-     "physical_s": 226000.0,
-     "clops_s": 4600.0
+     "physical_s": 904000.0,
+     "clops_s": 18400.0
     }
    },
    "QK-P_d4_n500": {
@@ -1032,14 +1032,14 @@
     ],
     "training_circuits": 1500,
     "inference_circuits": 6000,
-    "total_shots": 7680000.0,
+    "total_shots": 30700000.0,
     "FakeSherbrooke": {
-     "physical_s": 1970.0,
-     "clops_s": 2150.0
+     "physical_s": 7890.0,
+     "clops_s": 8580.0
     },
     "FakeFez": {
-     "physical_s": 1940.0,
-     "clops_s": 331.0
+     "physical_s": 7760.0,
+     "clops_s": 1330.0
     }
    },
    "QK-P_d8_n500": {
@@ -1049,14 +1049,14 @@
     ],
     "training_circuits": 1500,
     "inference_circuits": 6000,
-    "total_shots": 7680000.0,
+    "total_shots": 30700000.0,
     "FakeSherbrooke": {
-     "physical_s": 2010.0,
-     "clops_s": 4200.0
+     "physical_s": 8030.0,
+     "clops_s": 16800.0
     },
     "FakeFez": {
-     "physical_s": 1950.0,
-     "clops_s": 646.0
+     "physical_s": 7790.0,
+     "clops_s": 2590.0
     }
    },
    "QK-P_d12_n500": {
@@ -1066,14 +1066,14 @@
     ],
     "training_circuits": 1500,
     "inference_circuits": 6000,
-    "total_shots": 7680000.0,
+    "total_shots": 30700000.0,
     "FakeSherbrooke": {
-     "physical_s": 2040.0,
-     "clops_s": 6040.0
+     "physical_s": 8160.0,
+     "clops_s": 24100.0
     },
     "FakeFez": {
-     "physical_s": 1950.0,
-     "clops_s": 928.0
+     "physical_s": 7820.0,
+     "clops_s": 3720.0
     }
    },
    "QK-P_d16_n100": {
@@ -1083,14 +1083,14 @@
     ],
     "training_circuits": 300,
     "inference_circuits": 6000,
-    "total_shots": 6450000.0,
+    "total_shots": 25800000.0,
     "FakeSherbrooke": {
-     "physical_s": 1740.0,
-     "clops_s": 6620.0
+     "physical_s": 6970.0,
+     "clops_s": 26500.0
     },
     "FakeFez": {
-     "physical_s": 1650.0,
-     "clops_s": 1020.0
+     "physical_s": 6590.0,
+     "clops_s": 4080.0
     }
    },
    "QK-P_d16_n250": {
@@ -1100,14 +1100,14 @@
     ],
     "training_circuits": 750,
     "inference_circuits": 6000,
-    "total_shots": 6910000.0,
+    "total_shots": 27600000.0,
     "FakeSherbrooke": {
-     "physical_s": 1860.0,
-     "clops_s": 7090.0
+     "physical_s": 7470.0,
+     "clops_s": 28300.0
     },
     "FakeFez": {
-     "physical_s": 1760.0,
-     "clops_s": 1090.0
+     "physical_s": 7060.0,
+     "clops_s": 4360.0
     }
    },
    "QK-P_d16_n500": {
@@ -1117,14 +1117,14 @@
     ],
     "training_circuits": 1500,
     "inference_circuits": 6000,
-    "total_shots": 7680000.0,
+    "total_shots": 30700000.0,
     "FakeSherbrooke": {
-     "physical_s": 2080.0,
-     "clops_s": 8090.0
+     "physical_s": 8310.0,
+     "clops_s": 32300.0
     },
     "FakeFez": {
-     "physical_s": 1960.0,
-     "clops_s": 1240.0
+     "physical_s": 7850.0,
+     "clops_s": 4980.0
     }
    },
    "QK-P_d16_n1000": {
@@ -1134,14 +1134,14 @@
     ],
     "training_circuits": 3000,
     "inference_circuits": 6000,
-    "total_shots": 9220000.0,
+    "total_shots": 36900000.0,
     "FakeSherbrooke": {
-     "physical_s": 2490.0,
-     "clops_s": 9690.0
+     "physical_s": 9960.0,
+     "clops_s": 38900.0
     },
     "FakeFez": {
-     "physical_s": 2350.0,
-     "clops_s": 1500.0
+     "physical_s": 9420.0,
+     "clops_s": 5970.0
     }
    },
    "QK-P_d16_n2000": {
@@ -1150,14 +1150,14 @@
     ],
     "training_circuits": 6000,
     "inference_circuits": 6000,
-    "total_shots": 12300000.0,
+    "total_shots": 49200000.0,
     "FakeSherbrooke": {
-     "physical_s": 3310.0,
-     "clops_s": 12300.0
+     "physical_s": 13300.0,
+     "clops_s": 49200.0
     },
     "FakeFez": {
-     "physical_s": 3140.0,
-     "clops_s": 1890.0
+     "physical_s": 12500.0,
+     "clops_s": 7560.0
     }
    },
    "QK-P_d20_n500": {
@@ -1167,14 +1167,14 @@
     ],
     "training_circuits": 1500,
     "inference_circuits": 6000,
-    "total_shots": 7680000.0,
+    "total_shots": 30700000.0,
     "FakeSherbrooke": {
-     "physical_s": 2120.0,
-     "clops_s": 10200.0
+     "physical_s": 8460.0,
+     "clops_s": 40500.0
     },
     "FakeFez": {
-     "physical_s": 1970.0,
-     "clops_s": 1560.0
+     "physical_s": 7870.0,
+     "clops_s": 6240.0
     }
    },
    "QK-Z_d4_n500": {
@@ -1184,14 +1184,14 @@
     ],
     "training_circuits": 124750,
     "inference_circuits": 803200,
-    "total_shots": 950000000.0,
+    "total_shots": 3800000000.0,
     "FakeSherbrooke": {
-     "physical_s": 247000.0,
-     "clops_s": 410000.0
+     "physical_s": 988000.0,
+     "clops_s": 1640000.0
     },
     "FakeFez": {
-     "physical_s": 241000.0,
-     "clops_s": 63100.0
+     "physical_s": 961000.0,
+     "clops_s": 252000.0
     }
    },
    "QK-Z_d8_n500": {
@@ -1201,14 +1201,14 @@
     ],
     "training_circuits": 124750,
     "inference_circuits": 813600,
-    "total_shots": 961000000.0,
+    "total_shots": 3840000000.0,
     "FakeSherbrooke": {
-     "physical_s": 258000.0,
-     "clops_s": 883000.0
+     "physical_s": 1030000.0,
+     "clops_s": 3530000.0
     },
     "FakeFez": {
-     "physical_s": 245000.0,
-     "clops_s": 136000.0
+     "physical_s": 978000.0,
+     "clops_s": 543000.0
     }
    },
    "QK-Z_d12_n500": {
@@ -1218,14 +1218,14 @@
     ],
     "training_circuits": 124750,
     "inference_circuits": 804400,
-    "total_shots": 951000000.0,
+    "total_shots": 3810000000.0,
     "FakeSherbrooke": {
-     "physical_s": 265000.0,
-     "clops_s": 1390000.0
+     "physical_s": 1060000.0,
+     "clops_s": 5580000.0
     },
     "FakeFez": {
-     "physical_s": 245000.0,
-     "clops_s": 214000.0
+     "physical_s": 977000.0,
+     "clops_s": 857000.0
     }
    },
    "QK-Z_d16_n100": {
@@ -1235,14 +1235,14 @@
     ],
     "training_circuits": 4950,
     "inference_circuits": 163600,
-    "total_shots": 173000000.0,
+    "total_shots": 690000000.0,
     "FakeSherbrooke": {
-     "physical_s": 50000.0,
-     "clops_s": 360000.0
+     "physical_s": 200000.0,
+     "clops_s": 1440000.0
     },
     "FakeFez": {
-     "physical_s": 44700.0,
-     "clops_s": 55300.0
+     "physical_s": 179000.0,
+     "clops_s": 221000.0
     }
    },
    "QK-Z_d16_n250": {
@@ -1252,14 +1252,14 @@
     ],
     "training_circuits": 31125,
     "inference_circuits": 434000,
-    "total_shots": 476000000.0,
+    "total_shots": 1910000000.0,
     "FakeSherbrooke": {
-     "physical_s": 137000.0,
-     "clops_s": 972000.0
+     "physical_s": 550000.0,
+     "clops_s": 3880000.0
     },
     "FakeFez": {
-     "physical_s": 123000.0,
-     "clops_s": 149000.0
+     "physical_s": 494000.0,
+     "clops_s": 598000.0
     }
    },
    "QK-Z_d16_n500": {
@@ -1269,14 +1269,14 @@
     ],
     "training_circuits": 124750,
     "inference_circuits": 775200,
-    "total_shots": 922000000.0,
+    "total_shots": 3690000000.0,
     "FakeSherbrooke": {
-     "physical_s": 267000.0,
-     "clops_s": 1890000.0
+     "physical_s": 1070000.0,
+     "clops_s": 7570000.0
     },
     "FakeFez": {
-     "physical_s": 239000.0,
-     "clops_s": 291000.0
+     "physical_s": 955000.0,
+     "clops_s": 1160000.0
     }
    },
    "QK-Z_d16_n1000": {
@@ -1286,14 +1286,14 @@
     ],
     "training_circuits": 499500,
     "inference_circuits": 1534800,
-    "total_shots": 2080000000.0,
+    "total_shots": 8330000000.0,
     "FakeSherbrooke": {
-     "physical_s": 600000.0,
-     "clops_s": 4130000.0
+     "physical_s": 2400000.0,
+     "clops_s": 16500000.0
     },
     "FakeFez": {
-     "physical_s": 539000.0,
-     "clops_s": 636000.0
+     "physical_s": 2160000.0,
+     "clops_s": 2540000.0
     }
    },
    "QK-Z_d16_n2000": {
@@ -1302,14 +1302,14 @@
     ],
     "training_circuits": 1999000,
     "inference_circuits": 2660800,
-    "total_shots": 4770000000.0,
+    "total_shots": 19100000000.0,
     "FakeSherbrooke": {
-     "physical_s": 1370000.0,
-     "clops_s": 9220000.0
+     "physical_s": 5470000.0,
+     "clops_s": 36900000.0
     },
     "FakeFez": {
-     "physical_s": 1230000.0,
-     "clops_s": 1420000.0
+     "physical_s": 4940000.0,
+     "clops_s": 5680000.0
     }
    },
    "QK-Z_d20_n500": {
@@ -1319,14 +1319,14 @@
     ],
     "training_circuits": 124750,
     "inference_circuits": 787200,
-    "total_shots": 934000000.0,
+    "total_shots": 3740000000.0,
     "FakeSherbrooke": {
-     "physical_s": 280000.0,
-     "clops_s": 2460000.0
+     "physical_s": 1120000.0,
+     "clops_s": 9840000.0
     },
     "FakeFez": {
-     "physical_s": 244000.0,
-     "clops_s": 379000.0
+     "physical_s": 975000.0,
+     "clops_s": 1510000.0
     }
    }
   },
@@ -1342,26 +1342,26 @@
     "r": null,
     "R": {
      "kernel_circuits": 265000000.0,
-     "shots": 271000000000.0,
+     "shots": 1080000000000.0,
      "FakeSherbrooke": {
-      "physical_s": 68100000.0,
-      "clops_s": 9040000.0
+      "physical_s": 273000000.0,
+      "clops_s": 36100000.0
      },
      "FakeFez": {
-      "physical_s": 68200000.0,
-      "clops_s": 1390000.0
+      "physical_s": 273000000.0,
+      "clops_s": 5560000.0
      }
     },
     "moon": {
      "kernel_circuits": 2120000000.0,
-     "shots": 2170000000000.0,
+     "shots": 8670000000000.0,
      "FakeSherbrooke": {
-      "physical_s": 545000000.0,
-      "clops_s": 72300000.0
+      "physical_s": 2180000000.0,
+      "clops_s": 289000000.0
      },
      "FakeFez": {
-      "physical_s": 545000000.0,
-      "clops_s": 11100000.0
+      "physical_s": 2180000000.0,
+      "clops_s": 44500000.0
      }
     }
    },
@@ -1370,26 +1370,26 @@
     "r": 1,
     "R": {
      "kernel_circuits": 264000000.0,
-     "shots": 271000000000.0,
+     "shots": 1080000000000.0,
      "FakeSherbrooke": {
-      "physical_s": 77600000.0,
-      "clops_s": 523000000.0
+      "physical_s": 311000000.0,
+      "clops_s": 2090000000.0
      },
      "FakeFez": {
-      "physical_s": 70000000.0,
-      "clops_s": 80500000.0
+      "physical_s": 280000000.0,
+      "clops_s": 322000000.0
      }
     },
     "moon": {
      "kernel_circuits": 2110000000.0,
-     "shots": 2160000000000.0,
+     "shots": 8660000000000.0,
      "FakeSherbrooke": {
-      "physical_s": 621000000.0,
-      "clops_s": 4180000000.0
+      "physical_s": 2480000000.0,
+      "clops_s": 16700000000.0
      },
      "FakeFez": {
-      "physical_s": 560000000.0,
-      "clops_s": 644000000.0
+      "physical_s": 2240000000.0,
+      "clops_s": 2580000000.0
      }
     }
    },
@@ -1398,26 +1398,26 @@
     "r": 1,
     "R": {
      "kernel_circuits": 2050000.0,
-     "shots": 2100000000.0,
+     "shots": 8380000000.0,
      "FakeSherbrooke": {
-      "physical_s": 565000.0,
-      "clops_s": 2100000.0
+      "physical_s": 2260000.0,
+      "clops_s": 8380000.0
      },
      "FakeFez": {
-      "physical_s": 535000.0,
-      "clops_s": 322000.0
+      "physical_s": 2140000.0,
+      "clops_s": 1290000.0
      }
     },
     "moon": {
      "kernel_circuits": 16400000.0,
-     "shots": 16800000000.0,
+     "shots": 67000000000.0,
      "FakeSherbrooke": {
-      "physical_s": 4520000.0,
-      "clops_s": 16800000.0
+      "physical_s": 18100000.0,
+      "clops_s": 67000000.0
      },
      "FakeFez": {
-      "physical_s": 4280000.0,
-      "clops_s": 2580000.0
+      "physical_s": 17100000.0,
+      "clops_s": 10300000.0
      }
     }
    }

@@ -167,7 +167,7 @@ quantum:               # phase QI, stage 2 on the QK samples (QH4) and the test 
   verify_pairs: 20            # QI3.2: random training-test pairs checked against the compute-uncompute circuit
 
 diagnostics:           # QI5, kernel diagnostics (qc_diagnostics.py)
-  shots_reference: 1024       # QI5.1: N of the shot-noise reference (spread of the kernel values vs the noise of one estimate)
+  shots_reference: 4096       # N per circuit of QI5.1 (shot-noise reference: spread of the kernel values vs the noise of one estimate), QJ4 hardware_counts and QK3 (raised from 1,024 on 2026-12-02, as QK1)
   gd_lambdas: [1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]   # QI5.3: regularisation of the geometric difference (kernels normalised to trace N)
   spectrum_rbf_lambda: 1.0e-2     # QI5.4: lambda of QI5.3 at which the RBF closest to each quantum kernel (smallest g) is taken
   spectrum_extreme_d: 16          # QI5.4: d of the spectra of QK-A / QK-Z at the extreme bandwidths
