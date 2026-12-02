@@ -1,0 +1,66 @@
+\begin{figure*}[t]
+  \centering
+  \begin{tikzpicture}[
+      font=\scriptsize,
+      node distance=2.5mm and 4mm,
+      box/.style={draw, rounded corners=1.5pt, align=center, minimum height=7mm,
+                  text width=20mm, fill=white, inner sep=2pt},
+      data/.style={box, fill=gray!10},
+      frozen/.style={box, fill=gray!30},
+      train/.style={box, fill=green!12, draw=green!45!black},
+      qbox/.style={box, fill=blue!10, draw=blue!60!black},
+      cbox/.style={box, fill=orange!12, draw=orange!70!black},
+      arr/.style={-{Latex[length=1.5mm]}, semithick},
+      dim/.style={font=\tiny, above, midway},
+      group/.style={draw=gray!70, dashed, rounded corners=3pt, inner sep=2mm},
+      glabel/.style={font=\scriptsize\bfseries, anchor=south west, inner sep=1pt}
+    ]
+
+    % ---------------- Top row: task-agnostic multimodal representation ----------------
+    \node[data] (wac) {Optical tile\\(WAC reflectance)};
+    \node[data, below=of wac] (dem) {Elevation tile\\(relief, slope,\\hillshade)};
+    \node[frozen, right=of wac] (bbw) {DINOv2 ViT-S/14\\(frozen)};
+    \node[frozen, right=of dem] (bbd) {DINOv2 ViT-S/14\\(frozen)};
+    \coordinate (mid) at ($(bbw.east)!0.5!(bbd.east)$);
+    \node[train, right=13mm of mid] (fx) {Cross-attention\\fusion (2 blocks),\\self-supervised};
+    \node[data, right=of fx] (map) {Fused map\\$16\times16\times512$\\(one vector per\\1.6\,km sub-tile)};
+
+    \draw[arr] (wac) -- (bbw);
+    \draw[arr] (dem) -- (bbd);
+    \draw[arr] (bbw.east) -- ++(4mm,0) |- (fx.west);
+    \draw[arr] (bbd.east) -- ++(4mm,0) |- (fx.west);
+    \node[font=\tiny, above right=0.5mm and 0.5mm of bbw.east] {$16\times16\times384$};
+    \node[font=\tiny, below right=0.5mm and 0.5mm of bbd.east] {$16\times16\times384$};
+    \draw[arr] (fx) -- (map);
+
+    % ---------------- Bottom row: crater branch ----------------
+    \node[train, below=11mm of dem.south west, anchor=north west] (s1)
+      {Stage 1: conv.\ head,\\threshold at\\95\,\% recall};
+    \node[data, right=of s1] (cand) {Candidate\\sub-tiles};
+    \node[box, right=of cand] (pca) {PCA to $d=4$--$20$\\components,\\$\boldsymbol{\theta}=c\,\mathbf{x}$};
+    \node[qbox, right=of pca] (fm) {Feature map\\$U(\boldsymbol{\theta})$:\\QK-A, QK-Z,\\QK-P};
+    \node[qbox, right=of fm] (svm) {Quantum kernel\\+ SVM (QSVC)};
+    \node[data, right=of svm] (out) {Crater /\\no crater};
+    \node[cbox, below=of fm, text width=40mm, xshift=12mm] (ck)
+      {Classical kernels on the same inputs:\\RBF, linear, RFF, MLP, GBT};
+
+    \draw[arr] (map.south) |- ([yshift=-5mm]dem.south) -| (s1.north);
+    \draw[arr] (s1) -- (cand);
+    \draw[arr] (cand) -- (pca);
+    \draw[arr] (pca) -- (fm);
+    \draw[arr] (fm) -- (svm);
+    \draw[arr] (svm) -- (out);
+    \draw[arr, dashed] (pca.south) |- (ck.west);
+    \draw[arr, dashed] (ck.east) -| (out.south);
+
+    % ---------------- Groups ----------------
+    \begin{scope}[on background layer]
+      \node[group, fit=(wac)(dem)(bbw)(bbd)(fx)(map)(out.east |- map.north)] (g1) {};
+      \node[group, fit=(s1)(cand)(pca)(fm)(svm)(out)(ck)] (g2) {};
+    \end{scope}
+    \node[glabel] at (g1.north west) {Task-agnostic multimodal representation};
+    \node[glabel, anchor=south east] at (g2.north east) {Crater branch (quantum stage simulated)};
+  \end{tikzpicture}
+  \caption{Overview of the hybrid pipeline.}
+  \label{fig:pipeline}
+\end{figure*}

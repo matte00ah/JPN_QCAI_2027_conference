@@ -1,0 +1,22 @@
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+Overall, the results give a consistent picture of the hybrid pipeline. Fusing optical and elevation data is clearly
+useful, and cross-attention makes the representation more compact and more robust to a missing modality, although
+its small advantage over concatenation does not survive the compression required by the quantum stage. On these
+compressed features the quantum kernels behave like well-tuned classical ones, to which they are geometrically close,
+and device noise barely affects them, so that what limits a run on hardware is its cost rather than its accuracy,
+which makes projected kernels the practical choice.
+
+These conclusions hold for a controlled testbed, not comparable with the detectors of Section~\ref{sec:related}, and
+are limited by quantum results obtained only in simulation, with device noise up to 12 qubits, by data from a single
+region with a reduced pre-processing and a catalogue incomplete at 1--2\,km, and by only 42 test blocks, which leave
+wide confidence intervals for single methods ($\pm$0.045 AP).
+
+Within the PhD project, this proxy validates the structure of the pipeline and its evaluation protocol. The full
+pipeline will add radar, ultraviolet and multispectral data, less redundant with each other and thus more favourable
+to cross-attention, a scale pyramid for craters of all sizes, a one-class quantum SVM branch for icy and water
+anomalies, and the transfer of the representation between the Moon and Mars. The main lesson for it is that the
+quantum stage must receive the information learned from all labelled data, and that mapping large areas requires
+quantum models whose cost grows linearly, rather than quadratically, with the number of samples.

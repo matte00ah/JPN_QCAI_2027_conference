@@ -1,0 +1,48 @@
+% =====================================================================
+\section{Data and Experimental Setup}
+\label{sec:data}
+
+\subsection{Region and Data}
+We study the equatorial region between 30$^\circ$S and 30$^\circ$N and between 0$^\circ$ and 90$^\circ$E, which
+contains both dark maria and bright, heavily cratered highlands. The optical modality is the global mosaic of the Wide
+Angle Camera (WAC) of the Lunar Reconnaissance Orbiter Camera (LROC)~\cite{robinson2010lroc} at 643\,nm and
+100\,m/pixel, in which the Sun illuminates the whole region from the west. The elevation modality is
+SLDEM2015~\cite{barker2016sldem}, which merges the laser altimetry of LOLA with the stereo images of the
+Kaguya/SELENE Terrain Camera at about 59\,m/pixel, and is resampled to the WAC grid of the region, used in its
+native equirectangular projection.
+
+\subsection{Pre-processing}
+The pre-processing is a reduced version of the one planned for the full project.
+Since the backbone expects three-channel images, the DEM is turned into local relief, slope and a hillshade lit from 
+the north, which reveals the north-south slopes hidden by the westward illumination of the WAC, while the WAC reflectance
+is simply repeated on three channels. Each layer is then scaled with percentiles computed on the training tiles only 
+and normalised as DINOv2 expects, with no destriping or photometric correction. 
+Finally, the region is cut into tiles of 256\,$\times$\,256 pixels with a stride of 176 pixels, the same layout as the full pipeline. Fig.~\ref{fig:tiles} shows the input layers and labels of a tile.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_d3_dense_tile.png}
+  \caption{Input layers and labels of a densely cratered tile of the study region (256\,$\times$\,256
+  pixels, 25.6\,km): WAC reflectance, the three layers derived from the DEM, and the labelled sub-tiles with the
+  craters of the Robbins catalogue.}
+  \label{fig:tiles}
+\end{figure}
+
+\subsection{Crater Labels}
+The labels come from the Robbins catalogue~\cite{robbins2019database}, which lists about 131{,}000 craters in the region.
+Each tile is divided into sub-tiles of 16\,$\times$\,16 pixels (1.6\,km), so that every sub-tile corresponds to one
+token of the backbone. A sub-tile is positive if it contains the centre of a crater between 1 and 8\,km in diameter,
+negative if it contains no crater centre of 1\,km or more, and ignored if it only contains centres of larger craters,
+which belong to a coarser scale of the full pipeline. Since tiles overlap, each tile owns only its central $11\times 11$ 
+sub-tiles, so that the region is covered without overlaps. Positives are rare, 6.4\,\% of the sub-tiles, which is why 
+average precision is our main metric. The catalogue is about 18\,\% incomplete at 1\,km, so some false positives
+among the smallest craters may be real ones.
+
+\subsection{Geographic Split and Leakage Control}
+Neighbouring sub-tiles are strongly correlated, so a random split would leak information from training to test. We
+therefore divide the region into 216 blocks of 5$^\circ$\,$\times$\,5$^\circ$, rank them by crater density, and
+assign them, within each density tercile, to four sets: a training set (108 blocks), used to train the fusion and the first
+stage; a validation set (24 blocks); a kernel set (42 blocks), from which the training samples of the kernel SVMs are
+drawn; and a test set (42 blocks). In this way every set contains both maria and highlands, with 6.1--6.6\,\% positive
+sub-tiles. A tile takes the set of the block that contains its centre and is discarded if it overlaps another set,
+so that tiles of different sets never share pixels.

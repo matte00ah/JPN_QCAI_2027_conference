@@ -1,0 +1,72 @@
+% =====================================================================
+\section{Hybrid Architecture}
+\label{sec:method}
+
+\input{figures/pipeline}
+
+\subsection{Backbones and Cross-Attention Fusion}
+Each modality is encoded by a frozen DINOv2 ViT-S/14~\cite{oquab2024dinov2}, with the same weights for both. A tile
+is resized from 256 to 224 pixels, so that the 14-pixel patches of the backbone form a 16\,$\times$\,16 grid of
+384-dimensional tokens, one per sub-tile.
+The fusion layer projects the tokens of each modality to 256 dimensions and passes them through two blocks, in which
+the tokens of each modality first attend to those of the other (bidirectional cross-attention) and then to their own
+neighbours (self-attention). The two streams are finally concatenated into a 16\,$\times$\,16\,$\times$\,512 fused
+map. The layer has 4.7 million parameters and is trained without labels by reconstructing randomly masked tokens of 
+both modalities, with one modality occasionally dropped entirely. We compare this cross-attention fusion with each modality 
+alone, with early fusion of the optical and elevation layers in a single backbone, with plain 
+concatenation of the two token maps, and with a concatenation followed by a per-token projector trained exactly 
+like the fusion (concatenation + MLP), which isolates the effect of attention.
+
+\subsection{Stage 1: Candidate Selection}
+For each representation, a light convolutional head (two 3\,$\times$\,3 convolutions) reads the fused map of a tile
+and scores every sub-tile, so that each score also sees the neighbouring sub-tiles. It is trained on the training set with a
+class-balanced loss, and its threshold is set on the validation set to keep 95\,\% of the positive sub-tiles, since a positive sub-tile discarded here
+cannot be recovered by the second stage. With the cross-attention fusion this keeps about 36\,\% of the sub-tiles as candidates, of which
+only 16\,\% contain a crater centre: the task of the second stage is to remove the false alarms.
+
+\subsection{Stage 2: Quantum-Kernel Classifier}
+A circuit with $d$ qubits can encode $d$ numbers, so each candidate vector is reduced with PCA to $d \in \{4, 8, 12,
+16, 20\}$ standardised components $\mathbf{x}$, which are mapped to the rotation angles
+$\boldsymbol{\theta} = c\,\mathbf{x}$. The bandwidth $c \in [0.05, 1]$ controls how far apart two samples are in the
+Hilbert space, and is known to decide whether a quantum kernel generalises~\cite{shaydulin2022bandwidth}. Given a
+feature-map circuit $U(\boldsymbol{\theta})$, the fidelity kernel between two samples is
+\begin{equation}
+  k(\mathbf{x},\mathbf{x}') = \left|\langle 0^{\otimes d}|\,U^{\dagger}(\boldsymbol{\theta}')\,
+  U(\boldsymbol{\theta})\,|0^{\otimes d}\rangle\right|^{2}.
+  \label{eq:kernel}
+\end{equation}
+We test three kernels. QK-A applies
+one $R_Y(\theta_i)$ rotation per qubit, without entanglement, so that its kernel has the closed classical form
+$k_A(\mathbf{x},\mathbf{x}') = \prod_{i} \cos^{2}\big((\theta_i-\theta'_i)/2\big)$ and serves as a sanity reference. QK-Z is the ZZ feature map~\cite{havlicek2019supervised}, with $r \in \{1, 2\}$ layers of
+Hadamard gates, $R_Z(2\theta_i)$ rotations and entangling $R_{ZZ}(2\theta_i\theta_{i+1})$ gates along a linear chain
+of qubits, which fits the connectivity of IBM processors:
+\begin{equation}
+  U_Z(\boldsymbol{\theta}) = \Big[\prod_{i=1}^{d-1} R_{ZZ}^{(i,i+1)}(2\theta_i\theta_{i+1})
+  \prod_{i=1}^{d} R_Z^{(i)}(2\theta_i)\, H^{\otimes d}\Big]^{r}.
+  \label{eq:qkz}
+\end{equation}
+QK-P is a projected kernel~\cite{huang2021power}: it
+measures the single-qubit expectations $\langle P_i\rangle_{\mathbf{x}}$, $P \in \{X, Y, Z\}$, of the QK-Z state and
+applies a Gaussian kernel to them,
+\begin{equation}
+  k_P(\mathbf{x},\mathbf{x}') = \exp\Big(-\gamma \sum_{i=1}^{d} \sum_{P}
+  \big(\langle P_i\rangle_{\mathbf{x}} - \langle P_i\rangle_{\mathbf{x}'}\big)^{2}\Big),
+  \label{eq:qkp}
+\end{equation}
+with $\gamma$ chosen by cross-validation as a multiple of the inverse median squared distance between training
+samples; the projection makes this kernel less prone to concentration. The kernels are computed exactly from
+the statevectors of Qiskit Aer, and
+shot noise is modelled with $N = 1{,}024$ measurements per value. An SVM is trained on the precomputed kernel, and its margins are calibrated into probabilities. Since kernel methods scale
+quadratically with the number of samples, the SVM is trained on balanced samples of 100 to 2{,}000 candidates of
+the kernel set, stratified by crater size and terrain and repeated with five seeds, and it is tested on a fixed subset of
+2{,}000 test candidates that keeps their natural mix of craters and false alarms. All hyper-parameters are chosen by
+five-fold cross-validation inside each training sample, with folds made of whole 5$^\circ$ blocks and the PCA refitted
+in every fold.
+
+\subsection{Classical Baselines and Fair Comparison}
+Every quantum run has a classical twin trained on exactly the same samples, components, folds and test candidates,
+with a comparable search budget of 20--40 configurations: an SVM with a Gaussian (RBF) kernel, a linear SVM, random
+Fourier features with logistic regression, a one-hidden-layer neural network and gradient-boosted trees. Two reference
+lines complete the comparison: the first stage alone, which ranks the same candidates by its own score, and a linear
+SVM on the full, uncompressed vectors of the same samples, which separates the cost of the compression from that of
+the small training sets.

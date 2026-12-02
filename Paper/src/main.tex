@@ -1,0 +1,100 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote.
+
+% --- Packages of the official IEEE conference template ---
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+% --- Extra packages (light, safe with IEEEtran) ---
+\usepackage{booktabs}   % clean tables (\toprule, \midrule, \bottomrule)
+\usepackage{siunitx}    % units and numbers, e.g. \SI{100}{\metre}
+\usepackage{url}
+\usepackage{tikz}
+\usepackage{adjustbox}  % crop of the quantum-vs-classical figure
+\usepackage{flafter}    % floats never appear before the point where they are written
+\usepackage[hidelinks]{hyperref}  % clickable references, citations and URLs; keep it as the last package
+
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\raggedbottom
+
+\begin{document}
+
+% Title: should contain "hybrid", "quantum kernel", "lunar crater", "feasibility study"
+\title{A Hybrid Multimodal Quantum-Kernel Pipeline for Lunar Crater Mapping: A Feasibility Study%
+}
+% The ASI funding is acknowledged only in sections/backmatter.tex (add the grant number there, if required)
+
+% Single-blind review: author names and affiliations are shown
+\author{
+    \IEEEauthorblockN{Matteo Bulgarelli}
+    \IEEEauthorblockA{
+        \textit{Engineering Department Enzo Ferrari} \\
+        \textit{University of Modena and Reggio Emilia}\\
+        Modena, Italy \\
+        matteo.bulgarelli@unimore.it
+    }
+% Add the tutor as a second author block if needed:
+    \and
+    \IEEEauthorblockN{Laura Po}
+    \IEEEauthorblockA{
+        \textit{Engineering Department Enzo Ferrari} \\
+        \textit{University of Modena and Reggio Emilia}\\
+        Modena, Italy \\
+        laura.po@unimore.it
+    }
+    \and 
+    \IEEEauthorblockN{Thilanka Munasinghe}
+    \IEEEauthorblockA{
+        \textit{Lally School of Management} \\
+        \textit{Rensselaer Polytechnic Institute}\\
+        New York, U.S.A \\
+        munast@rpi.edu
+    }
+    \and
+    \IEEEauthorblockN{Federica Rollo}
+    \IEEEauthorblockA{
+        \textit{Engineering Department Enzo Ferrari} \\
+        \textit{University of Modena and Reggio Emilia}\\
+        Modena, Italy \\
+        federica.rollo@unimore.it
+    }
+}
+
+
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+Automatic methods are needed to complete lunar crater catalogues at small diameters, but whether quantum machine learning can help with this task is still an open question. We present a feasibility study of a hybrid pipeline that, rather than detecting individual craters, classifies every 1.6\,km sub-tile of optical and elevation images of an equatorial lunar region by whether it contains a crater centre: frozen DINOv2 backbones encode the two modalities, a self-supervised cross-attention layer fuses them, a classical first stage selects candidate sub-tiles, and an SVM with a simulated quantum kernel re-classifies them after PCA compression. Each quantum model is compared with classical kernels trained on the same samples and tested on separate geographic blocks. Fusion improves average precision by 0.06--0.10 over the best single modality, quantum kernels match classical ones (0.448 against 0.439--0.450 with 16 qubits) at a higher computational cost, and the noise models of IBM Eagle and Heron processors barely affect their predictions. Rather than a quantum advantage, the study thus offers a reproducible benchmark for the first step of a broader PhD project, and identifies the main limit to address next, namely the small training sets that kernel methods allow.
+\end{abstract}
+
+
+\begin{IEEEkeywords}
+quantum kernel, quantum machine learning, multimodal fusion,
+crater mapping, dense classification, lunar remote sensing
+\end{IEEEkeywords}
+
+% =====================================================================
+% Chapters, one file per chapter in sections/
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/data}
+\input{sections/architecture}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+\input{sections/backmatter}
+
+% References count in the page limit
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
