@@ -6,25 +6,24 @@
 All metrics are computed on test blocks never used for training or model selection: the main one is average
 precision (AP), whose random level is 6.6\,\% on the test sub-tiles and 16.5\,\% on the 2{,}000 test candidates of
 the second stage, while F1 is reported at a probability of 0.5. The 95\,\% confidence intervals come from 1{,}000
-bootstrap resamples of the 42 test blocks, which respects the spatial correlation of the data, and second-stage
-results are averaged over five training samples. Quantum and classical methods are compared on the same resamples
+bootstrap resamples of the 42 test blocks, which respects the spatial correlation of the data. Quantum and classical methods are compared on the same resamples
 and with a McNemar test with Holm correction, and a difference is called significant only if $p < 0.05$ and neither
 confidence interval contains the mean of the other method.
 
 \subsection{Multimodal Representations}
 \begin{table}[!htb]
   \centering
-  \caption{Test AP of the six representations: probes trained on all training sub-tiles (PCA-16: linear probe on 16
-  principal components) and second stage with 16 qubits and 500 training samples. 95\,\% CIs: about $\pm$0.02 for the
-  probes and $\pm$0.045 for the second stage.}
+  \caption{Test AP of the six representations. Left: evaluation probes trained directly on the fused features of all training sub-tiles, outside the pipeline (dotted box in Fig.~\ref{fig:pipeline}); PCA-16 + Linear is the same linear probe on 16 principal components. Right: full pipeline, with Stage 1 candidates and a second stage with 16 qubits and 500 training samples. AP is measured on all test sub-tiles for the probes (random level 6.6\,\%) and on the 2{,}000 test candidates for the pipeline (16.5\,\%), so the two groups are not directly comparable. 95\,\% CIs: about $\pm$0.02 for the probes and $\pm$0.045 for the pipeline.}
   \label{tab:representations}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{lccccc}
     \toprule
-    & \multicolumn{3}{c}{Probes (all sub-tiles)} & \multicolumn{2}{c}{Second stage} \\
+    & \multicolumn{3}{c}{\begin{tabular}{@{}c@{}}Probes on fused features\\(no Stage 1)\end{tabular}}
+    & \multicolumn{2}{c}{\begin{tabular}{@{}c@{}}Full pipeline\\(Stage 1 + 2)\end{tabular}} \\
     \cmidrule(lr){2-4}\cmidrule(lr){5-6}
-    Representation & Linear & MLP & PCA-16 & QSVC & RBF \\
+    Representation & Linear & MLP & \begin{tabular}{@{}c@{}}PCA-16\\+ Linear\end{tabular} & QSVC
+    & \begin{tabular}{@{}c@{}}RBF\\SVM\end{tabular} \\
     \midrule
     Optical only             & 0.460 & 0.507 & 0.358 & 0.377 & 0.385 \\
     Elevation only           & 0.498 & 0.559 & 0.373 & 0.376 & 0.382 \\
@@ -51,10 +50,10 @@ the pipeline, however, the gain over concatenation vanishes: the second stage re
   \centering
   \adjustbox{trim=0pt {0.47\height} 0pt 0pt, clip, width=\textwidth}{%
     \includegraphics{figures/fig_j1_quantum_vs_classical.png}}
-  \caption{Quantum and classical second stages on identical inputs, for the cross-attention fusion (F-X in the panel titles): test AP against (a)~the number of
-  qubits, with 500 training samples, and (b)~the number of training samples, with 16 qubits. Dashed lines: first
-  stage alone and linear probe on the full vectors trained on all training sub-tiles; dotted line in (b): linear SVM on the full
-  vectors of the same training samples. Error bars: standard deviation over five training samples.}
+  \caption{Quantum and classical second stages on identical inputs (cross-attention fusion, F-X in the panels): test AP against (a)~the number of
+  qubits (500 training samples) and (b)~the number of training samples (16 qubits). Dashed: first
+  stage alone and linear probe on the full vectors of all training sub-tiles; dotted in (b): linear SVM on the full
+  vectors of the same samples. Error bars: s.d.\ over five training samples.}
   \label{fig:qvc}
 \end{figure*}
 
@@ -64,10 +63,10 @@ also selects 16 qubits for every map. The three quantum kernels stay within 0.01
 qubits, so neither entanglement (QK-Z) nor projection (QK-P) improves on the unentangled QK-A. The classical kernels
 follow the same curves: with 16 qubits, QK-Z reaches $0.448 \pm 0.017$ AP, the RBF SVM $0.439 \pm 0.022$ and the
 linear SVM $0.450 \pm 0.008$. Over 14 settings and three quantum kernels, only one of the 84 comparisons with the RBF and linear SVMs is
-significant, a loss of QK-P with 100 training samples, and the median paired AP difference is 0.000. Neural networks
+significant, a loss of QK-P with 100 training samples, and the median paired AP difference is 0.000; in every comparison the paired 95\,\% CI excludes a quantum gain larger than 0.04 AP. Neural networks
 and gradient-boosted trees, which overfit the small training sets, are 0.05--0.10 AP worse. 
-The quantum kernels are also more expensive: with 16 qubits, refitting the QSVC on
-the CPUs takes 5--13\,s with Qiskit Aer, against 0.1--0.2\,s for the RBF and linear SVMs.
+The quantum kernels are also more expensive: with 16 qubits, refitting the QSVC
+with Qiskit Aer takes 5.4--12.7\,s, against 0.07--0.15\,s for the RBF and linear SVMs.
 
 \subsection{Second Stage against First Stage}
 On the whole test set, the second stage doubles the precision of the first stage at its threshold (0.35 against
@@ -90,7 +89,7 @@ The small training sets that kernel methods allow, not the compression, therefor
 \end{figure}
 Diagnostics on the training kernels explain these results. With a large bandwidth the fidelity kernels concentrate (Fig.~\ref{fig:concentration}):
 at $c = 1$ the mean off-diagonal value of QK-Z falls from 0.09 with 4 qubits to $5 \times 10^{-5}$ with 16, close to
-the $2^{-d}$ floor of random states, and with 20 qubits its variance drops below the shot noise of 1{,}024
+the $2^{-d}$ floor of random states, and with 20 qubits its variance is only about twice the shot noise of 4{,}096
 measurements. This is where its AP collapses (0.19 with 16 qubits, near the random level). QK-A concentrates much
 more slowly, and the single-qubit expectations of QK-P keep varying up to 20 qubits. The participation ratio of the 
 centred kernel, $\mathrm{PR} = (\sum_k \lambda_k)^2 / \sum_k \lambda_k^2$ with $\lambda_k$ its eigenvalues, an estimate of its effective dimension, shows the opposite behaviour at small bandwidth: 
@@ -103,8 +102,7 @@ selected quantum kernels $K_Q$, both normalised to trace $n$,
   \label{eq:gd}
 \end{equation}
 is 1.0--2.1 for every map and number of qubits, far below the value of about 22 ($\sqrt{n}$) that
-would leave room for an advantage: a Gaussian kernel can reproduce what the quantum kernels learn, and although 
-entanglement changes their geometry with respect to QK-A, it does not do so in a way that a Gaussian kernel cannot imitate.
+would leave room for an advantage: a Gaussian kernel can reproduce what the quantum kernels learn, including the changes in geometry due to entanglement.
 
 \subsection{Device Noise and Hardware Cost}
 \begin{table}[!htb]
@@ -121,13 +119,12 @@ entanglement changes their geometry with respect to QK-A, it does not do so in a
     \midrule
     Exact                 & 0 / 0.70     & 0 / 0.68     & 0 / 0.73 \\
     Shots only            & 0.004 / 0.65 & 0.003 / 0.67 & 0.015 / 0.73 \\
-    Eagle                 & 0.068 / 0.67 & 0.288 / 0.73 & 0.31 / -- \\
-    Heron                 & 0.047 / 0.66 & 0.113 / 0.70 & 0.18 / -- \\
+    Eagle                 & 0.068 / 0.67 & 0.288 / 0.73 & 0.31 / 0.73 \\
+    Heron                 & 0.047 / 0.66 & 0.113 / 0.70 & 0.18 / 0.75 \\
     \midrule
     Two-qubit gates       & 10 & 26 & 42 \\
     \bottomrule
   \end{tabular}
-  % TODO: d = 12 device-noise F1 values are not in the saved qk_noise.json report.
 \end{table}
 
 Table~\ref{tab:noise} shows the effect of realistic device noise. The device error is 10 to 100 times larger than the
@@ -136,8 +133,8 @@ readout mitigation with M3, not shown in the table, removes a further 21--45\,\%
 density matrix grows as $4^d$. The classifier, however, changes little: F1 stays within $\pm$0.05, the
 resolution allowed by 100 test candidates, and 71--97\,\% of the predictions agree with those of the exact kernel. The
 reason is that the noise acts mostly as an affine map of the kernel, $K \approx aK + b$ with $a = 0.67$--$0.94$,
-which an SVM with a bias term absorbs. Running the kernels on hardware would, however, be costly: with 1{,}024 shots
-per circuit, a single QSVC with QK-Z, 16 qubits and 500 training samples needs about $9 \times 10^5$ circuits, i.e.
-3 days of execution on an Eagle processor (up to 22 days with the published CLOPS rate), whereas QK-P needs only
-7{,}500 circuits (20 minutes to 2 hours). At the scale of the whole study region, only projected kernels would 
-remain within a practical execution time.
+which an SVM with a bias term absorbs. Running the kernels on hardware would, however, be costly: with 4{,}096 shots
+per circuit, as in Table~\ref{tab:noise}, a single QSVC with QK-Z, 16 qubits and 500 training samples needs about $9 \times 10^5$ circuits, one per kernel value: $1.2 \times 10^5$ for the training kernel and $7.8 \times 10^5$ to score the 2{,}000 test candidates against its about 390 support vectors, i.e.
+12 days of execution on an Eagle processor (up to 88 days with the published CLOPS rate), whereas QK-P needs only
+7{,}500 circuits, one for each of the three measurement bases of the 500 training and 2{,}000 test samples (2.3 to 9 hours on the same processor). At the scale of the whole study region, on Eagle, projected kernels would need 26 to 97 days,
+against about 10 to 66 years for QK-Z.

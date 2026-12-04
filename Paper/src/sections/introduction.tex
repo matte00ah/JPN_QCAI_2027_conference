@@ -2,21 +2,21 @@
 \section{Introduction}
 \label{sec:intro}
 
-Impact craters are among the most informative features of a planet's surface: their density is the main tool for estimating the age of a surface and their positions and sizes are needed to select safe landing sites. Large crater
-catalogues have therefore been compiled even for the Moon, but they become incomplete at diameters of
-1--2\,km~\cite{robbins2019database}, precisely the sizes that dominate the counts. Completing them by hand is
-impractical, and this has motivated automatic detection with deep learning~\cite{silburt2019deepmoon,mu2023yolocrater}.
+Crater density is the main tool for dating a planetary surface, and crater positions and sizes guide the choice of
+safe landing sites. Large catalogues exist even for the Moon, but they become incomplete at diameters of
+1--2\,km~\cite{robbins2019database}, precisely the sizes that dominate the counts; completing them by hand is
+impractical, which has motivated automatic detection with deep learning~\cite{silburt2019deepmoon,mu2023yolocrater}.
 
-Whether quantum machine learning can contribute to this kind of problem is still an open question. Quantum kernel methods (QKMs)~\cite{havlicek2019supervised,schuld2019feature} are a natural candidate for a first test: unlike variational
-quantum algorithms (VQAs)~\cite{cerezo2021variational}, their training does not suffer from barren
-plateaus~\cite{mcclean2018barren}, and it is a convex problem with reproducible results. QKMs have, however, limits of
+Whether quantum machine learning can contribute to this kind of problem is still an open question. Quantum kernel methods~\cite{havlicek2019supervised,schuld2019feature} are a natural first candidate: unlike variational
+quantum algorithms~\cite{cerezo2021variational}, they avoid barren
+plateaus~\cite{mcclean2018barren} and are trained by a convex problem with reproducible results. They have, however, limits of
 their own, such as the concentration of the kernel values as the number of qubits
-grows~\cite{thanasilp2024exponential}, and well-tuned classical kernels often perform just as
+grows~\cite{thanasilp2024exponential}, which projected kernels mitigate, and well-tuned classical kernels often perform just as
 well~\cite{huang2021power}. A meaningful assessment must therefore compare them with classical
 kernels under identical conditions, and on real data.
 
-This paper reports such an assessment on a reduced proxy of a PhD project, built to test the feasibility of a hybrid
+This paper reports such an assessment on a reduced proxy of work-in-progress research, built to test a hybrid
 classical-quantum approach before the full pipeline is in place. Rather than detecting individual craters, i.e.\ estimating their positions and diameters, the proxy solves a simpler dense classification task.
-Optical and elevation images of an equatorial lunar region are encoded by frozen DINOv2 backbones and fused by a self-supervised cross-attention layer; a classical first stage selects candidate locations, which are compressed with Principal Component Analysis (PCA) and re-classified by an SVM on a simulated quantum kernel (QSVC), with and without the noise models of two IBM processors. Our contributions are a paired comparison of quantum and classical kernels on real lunar multimodal data, an evaluation of the cross-attention fusion, a diagnosis of when the quantum kernel works or fails, and an estimate of the effect of device noise and of the cost of a hardware run.
+Optical and elevation images of an equatorial lunar region are encoded by frozen DINOv2 backbones and fused by a self-supervised cross-attention layer; a classical first stage selects candidate locations, which are compressed with Principal Component Analysis (PCA) and re-classified by an SVM on a simulated quantum kernel (QSVC), with and without the noise models of two IBM processors. Our contributions are a paired comparison of quantum and classical kernels on real lunar multimodal data, including one of the first uses of projected quantum kernels on images; an evaluation of the cross-attention fusion; a diagnosis of when the quantum kernel works or fails; and an estimate of device-noise effects and hardware cost.
 
-We find that fusion clearly helps and that the QSVC performs on par with classical kernels, although at a higher computational cost, and is robust to device noise. Rather than a quantum advantage, the study therefore offers a reproducible benchmark, which shows that the current bottleneck is the size of the training samples that kernel methods allow.
+We find that fusion clearly helps and that the QSVC matches classical kernels at a higher cost and is robust to device noise; rather than a quantum advantage, the study offers a reproducible benchmark, which shows that the bottleneck is the size of the training samples that kernel methods allow.

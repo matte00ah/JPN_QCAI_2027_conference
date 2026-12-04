@@ -10,7 +10,10 @@
       train/.style={box, fill=green!12, draw=green!45!black},
       qbox/.style={box, fill=blue!10, draw=blue!60!black},
       cbox/.style={box, fill=orange!12, draw=orange!70!black},
+      % Evaluation probes: outside the pipeline, they give the left part of Table 1
+      probe/.style={box, fill=violet!8, draw=violet!75!black, densely dotted, thick, text width=25mm},
       arr/.style={-{Latex[length=1.5mm]}, semithick},
+      parr/.style={arr, densely dotted, thick, draw=violet!75!black},
       dim/.style={font=\tiny, above, midway},
       group/.style={draw=gray!70, dashed, rounded corners=3pt, inner sep=2mm},
       glabel/.style={font=\scriptsize\bfseries, anchor=south west, inner sep=1pt}
@@ -32,6 +35,11 @@
     \node[font=\tiny, above right=0.5mm and 0.5mm of bbw.east] {$16\times16\times384$};
     \node[font=\tiny, below right=0.5mm and 0.5mm of bbd.east] {$16\times16\times384$};
     \draw[arr] (fx) -- (map);
+
+    % Evaluation probes on the fused map (left part of Table 1), outside the pipeline
+    \node[probe, right=6mm of map] (probes)
+      {\textbf{Evaluation probes}\\(all sub-tiles, no Stage 1):\\Linear, MLP,\\PCA-16 + Linear};
+    \draw[parr] (map) -- (probes);
 
     % ---------------- Bottom row: crater branch ----------------
     \node[train, below=11mm of dem.south west, anchor=north west] (s1)
@@ -55,12 +63,15 @@
 
     % ---------------- Groups ----------------
     \begin{scope}[on background layer]
-      \node[group, fit=(wac)(dem)(bbw)(bbd)(fx)(map)(out.east |- map.north)] (g1) {};
+      \node[group, fit=(wac)(dem)(bbw)(bbd)(fx)(map)(probes)(out.east |- map.north)] (g1) {};
       \node[group, fit=(s1)(cand)(pca)(fm)(svm)(out)(ck)] (g2) {};
     \end{scope}
     \node[glabel] at (g1.north west) {Task-agnostic multimodal representation};
     \node[glabel, anchor=south east] at (g2.north east) {Crater branch (quantum stage simulated)};
   \end{tikzpicture}
-  \caption{Overview of the hybrid pipeline.}
+  \caption{Overview of the hybrid pipeline. The fusion block shows cross-attention; in
+  Table~\ref{tab:representations} it is replaced by the other five representations. The dotted evaluation probes are
+  not part of the pipeline: they read the fused map of all sub-tiles and give the left part of
+  Table~\ref{tab:representations}, while the full pipeline (Stage 1 + 2) gives its right part.}
   \label{fig:pipeline}
 \end{figure*}

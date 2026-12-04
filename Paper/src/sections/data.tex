@@ -12,10 +12,9 @@ Kaguya/SELENE Terrain Camera at about 59\,m/pixel, and is resampled to the WAC g
 native equirectangular projection.
 
 \subsection{Pre-processing}
-The pre-processing is a reduced version of the one planned for the full project.
 Since the backbone expects three-channel images, the DEM is turned into local relief, slope and a hillshade lit from 
 the north, which reveals the north-south slopes hidden by the westward illumination of the WAC, while the WAC reflectance
-is simply repeated on three channels. Each layer is then scaled with percentiles computed on the training tiles only 
+is repeated on three channels. Each layer is scaled with percentiles computed on the training tiles only 
 and normalised as DINOv2 expects, with no destriping or photometric correction. 
 Finally, the region is cut into tiles of 256\,$\times$\,256 pixels with a stride of 176 pixels, the same layout as the full pipeline. Fig.~\ref{fig:tiles} shows the input layers and labels of a tile.
 

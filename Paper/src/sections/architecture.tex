@@ -25,7 +25,7 @@ cannot be recovered by the second stage. With the cross-attention fusion this ke
 only 16\,\% contain a crater centre: the task of the second stage is to remove the false alarms.
 
 \subsection{Stage 2: Quantum-Kernel Classifier}
-A circuit with $d$ qubits can encode $d$ numbers, so each candidate vector is reduced with PCA to $d \in \{4, 8, 12,
+All three kernels use angle encoding, with one component per qubit, so each candidate vector is reduced with PCA to $d \in \{4, 8, 12,
 16, 20\}$ standardised components $\mathbf{x}$, which are mapped to the rotation angles
 $\boldsymbol{\theta} = c\,\mathbf{x}$. The bandwidth $c \in [0.05, 1]$ controls how far apart two samples are in the
 Hilbert space, and is known to decide whether a quantum kernel generalises~\cite{shaydulin2022bandwidth}. Given a
@@ -45,7 +45,7 @@ of qubits, which fits the connectivity of IBM processors:
   \prod_{i=1}^{d} R_Z^{(i)}(2\theta_i)\, H^{\otimes d}\Big]^{r}.
   \label{eq:qkz}
 \end{equation}
-QK-P is a projected kernel~\cite{huang2021power}: it
+QK-P is a projected kernel~\cite{huang2021power,utro2025cart}: it
 measures the single-qubit expectations $\langle P_i\rangle_{\mathbf{x}}$, $P \in \{X, Y, Z\}$, of the QK-Z state and
 applies a Gaussian kernel to them,
 \begin{equation}
@@ -54,9 +54,8 @@ applies a Gaussian kernel to them,
   \label{eq:qkp}
 \end{equation}
 with $\gamma$ chosen by cross-validation as a multiple of the inverse median squared distance between training
-samples; the projection makes this kernel less prone to concentration. The kernels are computed exactly from
-the statevectors of Qiskit Aer, and
-shot noise is modelled with $N = 1{,}024$ measurements per value. An SVM is trained on the precomputed kernel, and its margins are calibrated into probabilities. Since kernel methods scale
+samples; the projection makes this kernel less prone to concentration. All classification results use kernels computed
+exactly from the statevectors of Qiskit Aer; estimating each value from $N = 4{,}096$ shots, as on hardware, changes the 16-qubit kernels selected by cross-validation by at most 2\,\% (QK-A, QK-Z) and 7\,\% (QK-P). An SVM is trained on the precomputed kernel, and its margins are calibrated into probabilities. Since kernel methods scale
 quadratically with the number of samples, the SVM is trained on balanced samples of 100 to 2{,}000 candidates of
 the kernel set, stratified by crater size and terrain and repeated with five seeds, and it is tested on a fixed subset of
 2{,}000 test candidates that keeps their natural mix of craters and false alarms. All hyper-parameters are chosen by
@@ -64,7 +63,7 @@ five-fold cross-validation inside each training sample, with folds made of whole
 in every fold.
 
 \subsection{Classical Baselines and Fair Comparison}
-Every quantum run has a classical twin trained on exactly the same samples, components, folds and test candidates,
+Every quantum run has a classical counter part trained on exactly the same samples, components, folds and test candidates,
 with a comparable search budget of 20--40 configurations: an SVM with a Gaussian (RBF) kernel, a linear SVM, random
 Fourier features with logistic regression, a one-hidden-layer neural network and gradient-boosted trees. Two reference
 lines complete the comparison: the first stage alone, which ranks the same candidates by its own score, and a linear
