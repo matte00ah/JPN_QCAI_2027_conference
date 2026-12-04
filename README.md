@@ -1,6 +1,6 @@
-# QCAI 2027 - hybrid quantum-kernel crater detection (proxy experiment)
+# QIQA 2027 - hybrid quantum-kernel crater detection (proxy experiment)
 
-Code of the preliminary experiment for the paper to the 2nd QCAI Workshop (IEEE QCNC 2027).
+Code of the preliminary experiment for the paper to the QIQA Workshop (Quantum-Inspired and Quantum Algorithms for Real-World Applications) at IEEE QCNC 2027 (https://qiqa-workshop.github.io/).
 
 The experiment tests, on one lunar region, a hybrid crater detector:
 
