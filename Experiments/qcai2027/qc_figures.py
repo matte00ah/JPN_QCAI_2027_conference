@@ -55,9 +55,11 @@ quantum-vs-classical  QJ1, Fig. J1 (Fig. 2 of the paper) -> ``paper/fig_j1_quant
                  (c) paired AP difference classical - quantum on the same samples; (d) F1 per representation.
                  Colour = method family (quantum blue, RBF orange, linear aqua), marker / line = method.
 concentration    QI5.1, Fig. 3a -> ``paper/fig_i5_concentration.png`` (IEEE single column): one plot of the
-                 off-diagonal variance of the exact training kernels vs qubits d, QK-A and QK-Z (r = 1) at
-                 c = 1 and 0.2, QK-P (r = 1) at c = 1; map = colour (blue / orange / aqua) and marker, c = line style; mean +- std
-                 over the seeds, Haar-random floor grey; read from section QI5.1 of ``qi_kernels.json``.
+                 variance over the shot-noise variance (``var_over_shot``, N = 4,096 shots) vs qubits d: off-diagonal
+                 values of the exact training kernels of QK-A and QK-Z (r = 1) at c = 1 and 0.2, expectations
+                 <X>, <Y>, <Z> of QK-P (r = 1) at c = 1; map = colour (blue / orange / aqua) and marker, c = line
+                 style; mean +- std over the seeds; Haar-random states (N / 2^d) grey, threshold 1 (below: not
+                 resolvable with N shots); read from section QI5.1 of ``qi_kernels.json``.
 
 Usage
 -----
@@ -1266,8 +1268,9 @@ def run_quantum_vs_classical(cfg: dict, width_in: float = 7.16, pdf: bool = Fals
 
 
 # QI5.1 figure: the most telling lines per map (report key, method key of FAMILY_STYLE, bandwidths c): c = 1 is the
-# worst case (QK-Z falls to the Haar floor, QK-A slowly, QK-P stays flat), c = 0.2 lies in the range chosen by the CV;
-# the QK-P lines are almost identical, so one is enough.  QK-P read through its kernel at the median gamma.
+# worst case (QK-Z falls towards the Haar states, QK-A slowly, QK-P stays flat), c = 0.2 lies in the range chosen by
+# the CV; the QK-P lines are almost identical, so one is enough.  QK-P read through its expectations <X>, <Y>, <Z>
+# (the quantities measured on hardware; K(1-K)/N is the shot variance of a fidelity estimate only).
 CONCENTRATION_LINES = (("QK-A", "QK-A", (1.0, 0.2)), ("QK-Z_r1", "QK-Z", (1.0, 0.2)), ("QK-P_r1", "QK-P", (1.0,)))
 # exception to the colour rule of plan section 14.1, decided with the user for this figure only: colour = map (the
 # first three palette slots, as in FAMILY_STYLE), line style = bandwidth c
@@ -1277,33 +1280,40 @@ BANDWIDTH_STYLES = {1.0: "-", 0.2: "--"}
 
 def run_concentration(cfg: dict, width_in: float = 3.5, pdf: bool = False) -> dict:
     """QI5.1 figure (Fig. 3a of the paper, IEEE single column) -> ``paper/fig_i5_concentration.png`` (+ PDF): one
-    plot, off-diagonal variance of the exact training kernels vs qubits d (log y, mean ± std over the seeds) for the
-    lines of ``CONCENTRATION_LINES``; map = colour (``CONCENTRATION_COLORS``) and marker of ``FAMILY_STYLE``,
-    bandwidth c = line style (``BANDWIDTH_STYLES``); Haar-random floor in muted grey.  Read from report section QI5.1, nothing
-    recomputed and no report written."""
+    plot, variance over the shot-noise variance of one estimate with N = ``shots_reference`` shots (``var_over_shot``,
+    log y, mean ± std over the seeds) vs qubits d for the lines of ``CONCENTRATION_LINES``: off-diagonal values of the
+    exact training kernel for the fidelity maps, expectations <X>, <Y>, <Z> for QK-P; map = colour
+    (``CONCENTRATION_COLORS``) and marker of ``FAMILY_STYLE``, bandwidth c = line style (``BANDWIDTH_STYLES``).
+    References: Haar-random states, whose ratio is exactly N / 2^d (variance (D-1)/(D^2(D+1)) over mean K(1-K)/N =
+    (D-1)/(D(D+1))/N, D = 2^d), in muted grey, and the resolution threshold 1 (below: the spread of the values is
+    smaller than the shot noise).  Caveat for the caption: the binomial ratio is optimistic when K N << 1 (QK-Z,
+    c = 1, d = 20: about 0.02 expected counts per pair).  Read from report section QI5.1, nothing recomputed and no
+    report written."""
     import matplotlib.pyplot as plt
 
     rep = load_report(cfg, "QI5.1")
-    kernels, floor = rep["kernels"], rep["haar_floor"]
+    kernels, expect, shots = rep["kernels"], rep["projected_expectations"], int(rep["shots_reference"])
     ds = sorted(int(k[1:]) for k in kernels[CONCENTRATION_LINES[0][0]])
 
     plt.rcParams.update(PAPER_RC)
-    fig, ax = plt.subplots(figsize=(width_in, 2.4), constrained_layout=True)
-    ax.plot(ds, [floor[f"d{d}"]["var"] for d in ds], ls=(0, (4, 2)), color=INK_MUTED, lw=0.8,
-            label="Haar floor (full concentration)")
+    fig, ax = plt.subplots(figsize=(width_in, 2.6), constrained_layout=True)
+    ax.plot(ds, [shots / 2 ** d for d in ds], ls=(0, (4, 2)), color=INK_MUTED, lw=0.8, label="Haar-random states ($N/2^d$)")
+    ax.axhline(1, color=INK, ls=":", lw=0.7, label="resolution threshold")
     for key, method, cs in CONCENTRATION_LINES:
         marker, color = FAMILY_STYLE[method][1], CONCENTRATION_COLORS[method]
+        src = expect[key.replace("QK-P", "expectations")] if method == "QK-P" else kernels[key]
+        label = f"{method} ⟨X⟩, ⟨Y⟩, ⟨Z⟩" if method == "QK-P" else method
         for c in cs:
-            v = np.array([kernels[key][f"d{d}"][f"c{c:g}"]["var"] for d in ds])    # [mean, std] over the seeds per d
+            v = np.array([src[f"d{d}"][f"c{c:g}"]["var_over_shot"] for d in ds])    # [mean, std] over the seeds per d
             ax.errorbar(ds, v[:, 0], yerr=v[:, 1], color=color, marker=marker, ls=BANDWIDTH_STYLES[c], ms=4, lw=1.2, capsize=1.5,
-                        mfc=color if method == "QK-A" else SURFACE, mew=1.0, label=f"{method}, c = {c:g}")
-    ax.set(yscale="log", xticks=ds, xlabel="qubits d", ylabel="off-diagonal kernel variance")
+                        mfc=color if method == "QK-A" else SURFACE, mew=1.0, label=f"{label}, c = {c:g}")
+    ax.set(yscale="log", xticks=ds, xlabel="qubits d", ylabel=f"variance / shot-noise variance (N = {shots:,})")
     ax.grid(axis="y", color="#e5e4e0", lw=0.4)
     style_axes(ax)
-    ax.legend(fontsize=6, frameon=False, loc="lower left")
+    ax.legend(fontsize=5.5, frameon=False, loc="lower left")
     out = paper_path(cfg, "fig_i5_concentration.png")
     save_figure(fig, out, pdf=pdf)
-    return {"output": str(out), "lines": {m: list(cs) for _, m, cs in CONCENTRATION_LINES}, "d": ds}
+    return {"output": str(out), "lines": {m: list(cs) for _, m, cs in CONCENTRATION_LINES}, "d": ds, "shots": shots}
 
 
 def main(argv: list[str] | None = None) -> int:
